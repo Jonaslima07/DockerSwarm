@@ -1,0 +1,9 @@
+# Arquivos/Pastas que devem ser ignorados
+
+__pycache__/
+.vscode/
+*.pyc
+instance/
+.mypy_cache/
+.env.*
+*.sqlite3
