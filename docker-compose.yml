@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: pharma-frontend:latest  # Imagem já construída
+    ports:
+      - "80:80"
+    networks:
+      - global
+    deploy:
+      mode: replicated
+      replicas: 2
+      placement:
+        constraints:
+          - node.labels.role == frontend-backend
+      restart_policy:
+        condition: on-failure
+
+  backend:
+    image: pharma-backend:latest  # Imagem já construída
+    networks:
+      - global
+    environment:
+      - DATABASE_URL=postgresql://postgres:123456@postgres:5432/pharmadb
+      - FIREBASE_API_KEY=AIzaSyDiUVdRpQqTl_rEWAnEUcjXOJR9NOjA-_o
+    ports:
+      - "5000:5000"
+    deploy:
+      mode: replicated
+      replicas: 4
+      placement:
+        constraints:
+          - node.labels.role == backend
+      restart_policy:
+        condition: on-failure
+
+  postgres:
+    image: postgres:16
+    networks:
+      - global
+    environment:
+      POSTGRES_DB: pharmadb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.role == database
+
+networks:
+  global:
+    driver: overlay

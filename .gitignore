@@ -1,0 +1,42 @@
+PharmaSys-Front/
+backend-pharma/# Ignorar os repositórios internos
+PharmaSys-Front/
+backend-pharma/
+
+# Docker
+*.pid
+*.seed
+*.swp
+docker-compose.override.yml
+docker-compose.override.yaml
+.docker/
+
+# Logs
+*.log
+logs/
+*.err
+
+# Pastas temporárias
+tmp/
+temp/
+.cache/
+.venv/
+
+# Node.js (se for usar scripts auxiliares)
+node_modules/
+dist/
+build/
+
+# Python (se houver scripts de automação)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
