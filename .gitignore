@@ -1,7 +1,4 @@
-PharmaSys-Front/
-backend-pharma/# Ignorar os repositórios internos
-PharmaSys-Front/
-backend-pharma/
+
 
 # Docker
 *.pid
